@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tattoo Style Recommendation App</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #111111, #3a2f2f);
+      color: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .app {
+      width: 100%;
+      max-width: 880px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: 34px;
+      letter-spacing: 0.5px;
+    }
+    .header p {
+      margin: 0;
+      color: #dedede;
+      line-height: 1.5;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .question {
+      background: rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    select {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      background: #f5f5f5;
+      color: #111;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 22px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .primary { background: #f0d28a; color: #111; }
+    .secondary { background: #e8e8e8; color: #111; }
+    .result {
+      margin-top: 22px;
+      display: none;
+      background: rgba(240,210,138,0.13);
+      border: 1px solid rgba(240,210,138,0.5);
+      border-radius: 18px;
+      padding: 20px;
+      line-height: 1.55;
+    }
+    .result h2 { margin: 0 0 10px; color: #f0d28a; }
+    .logic {
+      margin-top: 12px;
+      font-family: "Courier New", monospace;
+      background: rgba(0,0,0,0.22);
+      padding: 10px;
+      border-radius: 10px;
+      overflow-wrap: break-word;
+    }
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      color: #cfcfcf;
+      font-size: 13px;
+    }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .header h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="header">
+      <h1>Tattoo Style Recommendation App</h1>
+      <p>This app recommends a tattoo style based on design preference, visibility, pain tolerance, and meaning.</p>
+    </section>
+
+    <section class="grid">
+      <div class="question">
+        <label for="first">1. Is this your first tattoo?</label>
+        <select id="first">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label for="design">2. Do you want a minimal or bold design?</label>
+        <select id="design">
+          <option value="minimal">Minimal</option>
+          <option value="bold">Bold</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label for="type">3. Do you prefer text or symbol/image?</label>
+        <select id="type">
+          <option value="text">Text</option>
+          <option value="symbol">Symbol / Image</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label for="visibility">4. Do you want the tattoo to be visible?</label>
+        <select id="visibility">
+          <option value="visible">Visible</option>
+          <option value="hidden">Hidden</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label for="pain">5. What is your pain tolerance?</label>
+        <select id="pain">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label for="focus">6. What matters more to you?</label>
+        <select id="focus">
+          <option value="meaning">Meaning</option>
+          <option value="aesthetic">Aesthetic</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button class="primary" onclick="recommendTattoo()">Show Recommendation</button>
+      <button class="secondary" onclick="resetApp()">Reset</button>
+    </section>
+
+    <section id="result" class="result"></section>
+
+    <p class="footer">Created by Yalın Nasay - Recommendation System Project</p>
+  </main>
+
+  <script>
+    function recommendTattoo() {
+      const first = document.getElementById("first").value;
+      const design = document.getElementById("design").value;
+      const type = document.getElementById("type").value;
+      const visibility = document.getElementById("visibility").value;
+      const pain = document.getElementById("pain").value;
+      const focus = document.getElementById("focus").value;
+
+      let title = "";
+      let explanation = "";
+      let logic = "";
+
+      // Logic 1: F ∧ M ∧ L → Small Hidden Tattoo
+      if (first === "yes" && design === "minimal" && pain === "low") {
+        title = "Small Hidden Tattoo";
+        explanation = "A small hidden tattoo is a safe choice for a first tattoo because it is simple, less painful, and easy to keep private.";
+        logic = "F ∧ M ∧ L → Small Hidden Tattoo";
+      }
+      // Logic 2: F ∧ T ∧ N → Script Tattoo
+      else if (first === "yes" && type === "text" && focus === "meaning") {
+        title = "Meaningful Script Tattoo";
+        explanation = "A script tattoo fits you because you want your first tattoo to carry a clear personal meaning through words.";
+        logic = "F ∧ T ∧ N → Script Tattoo";
+      }
+      // Logic 3: M ∧ S ∧ A → Fine Line Tattoo
+      else if (design === "minimal" && type === "symbol" && focus === "aesthetic") {
+        title = "Fine Line Tattoo";
+        explanation = "A fine line tattoo is a good match because it is minimal, clean, and visually aesthetic without looking too heavy.";
+        logic = "M ∧ S ∧ A → Fine Line Tattoo";
+      }
+      // Logic 4: B ∧ V ∧ A → Bold Statement Tattoo
+      else if (design === "bold" && visibility === "visible" && focus === "aesthetic") {
+        title = "Bold Statement Tattoo";
+        explanation = "A bold visible tattoo works for you because you want the tattoo to be noticeable and visually powerful.";
+        logic = "B ∧ V ∧ A → Bold Statement Tattoo";
+      }
+      // Logic 5: B ∧ S ∧ H → Blackwork Tattoo
+      else if (design === "bold" && type === "symbol" && visibility === "hidden") {
+        title = "Blackwork Tattoo";
+        explanation = "Blackwork is suitable because you prefer a strong symbol or image, but you do not want it to be visible all the time.";
+        logic = "B ∧ S ∧ H → Blackwork Tattoo";
+      }
+      // Logic 6: T ∧ V ∧ N → Visible Script Tattoo
+      else if (type === "text" && visibility === "visible" && focus === "meaning") {
+        title = "Visible Script Tattoo";
+        explanation = "A visible script tattoo fits you because the meaning is important and you want the words to be seen.";
+        logic = "T ∧ V ∧ N → Visible Script Tattoo";
+      }
+      // Logic 7: S ∧ N ∧ M → Symbolic Minimal Tattoo
+      else if (type === "symbol" && focus === "meaning" && design === "minimal") {
+        title = "Symbolic Minimal Tattoo";
+        explanation = "A small meaningful symbol is a good option because it gives personal meaning without being too big or complex.";
+        logic = "S ∧ N ∧ M → Symbolic Minimal Tattoo";
+      }
+      // Logic 8: B ∧ A ∧ P → Realistic Tattoo
+      else if (design === "bold" && focus === "aesthetic" && pain === "high") {
+        title = "Realistic Tattoo";
+        explanation = "A realistic tattoo fits you because you can handle a longer and more detailed tattoo process, and you care about visual impact.";
+        logic = "B ∧ A ∧ P → Realistic Tattoo";
+      }
+      // Default result
+      else {
+        title = "Custom Tattoo Consultation";
+        explanation = "Your answers are mixed, so the best option is to talk with a tattoo artist and create a custom design based on your personal story.";
+        logic = "Default branch: mixed answers → Custom recommendation";
+      }
+
+      const resultBox = document.getElementById("result");
+      resultBox.style.display = "block";
+      resultBox.innerHTML = `
+        <h2>${title}</h2>
+        <p>${explanation}</p>
+        <div class="logic"><strong>Triggered logic:</strong> ${logic}</div>
+      `;
+    }
+
+    function resetApp() {
+      document.getElementById("first").value = "yes";
+      document.getElementById("design").value = "minimal";
+      document.getElementById("type").value = "text";
+      document.getElementById("visibility").value = "visible";
+      document.getElementById("pain").value = "low";
+      document.getElementById("focus").value = "meaning";
+      document.getElementById("result").style.display = "none";
+    }
+  </script>
+</body>
+</html>
